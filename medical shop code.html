@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swetha Rajshahi Medical Store</title>
+    <style>
+        :root {
+            --brand-dark: #0f4c43;
+            --brand-green: #00a896;
+            --brand-light-green: #eefbf7;
+            --bg-gradient: linear-gradient(135deg, #f5fcf9 0%, #e8f7f2 50%, #fff0f5 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--bg-gradient);
+            margin: 0;
+            padding: 10px 15px 40px 15px;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 420px;
+            padding: 10px 0;
+            margin-bottom: 20px;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .medical-box {
+            background-color: var(--brand-dark);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(15,76,67,0.2);
+        }
+
+        .brand-name {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .brand-main {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--brand-dark);
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: #777;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .toggle-tabs {
+            background-color: #e6f6f2;
+            border-radius: 30px;
+            display: flex;
+            padding: 4px;
+            align-items: center;
+        }
+
+        .tab-btn {
+            border: none;
+            background: none;
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--brand-dark);
+        }
+
+        .tab-btn.active {
+            background-color: var(--brand-dark);
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .hero {
+            text-align: center;
+            max-width: 420px;
+            margin-bottom: 15px;
+        }
+
+        .tagline-badge {
+            background-color: #e3f5f0;
+            color: var(--brand-dark);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            color: var(--brand-dark);
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0 0 12px 0;
+        }
+
+        .hero p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+            padding: 0 10px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 420px;
+            box-sizing: border-box;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111;
+            margin: 0 0 5px 0;
+            text-align: left;
+        }
+
+        .card-sub {
+            font-size: 13px;
+            color: #777;
+            margin: 0 0 25px 0;
+            text-align: left;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #222;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e2e8f0;
+            background-color: #fcfdfe;
+            border-radius: 12px;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--brand-green);
+            background-color: #fff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 168, 150, 0.1);
+        }
+
+        .action-btn {
+            width: 100%;
+            background-color: var(--brand-green);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 168, 150, 0.2);
+        }
+
+        .action-btn:hover {
+            background-color: var(--brand-dark);
+        }
+
+        #wheel-section { display: none; text-align: center; }
+        
+        .wheel-container {
+            position: relative;
+            width: 270px;
+            height: 270px;
+            margin: 25px auto;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 6px solid var(--brand-dark);
+            position: relative;
+            overflow: hidden;
+            transition: transform 4s cubic-bezier(0.15, 0.85, 0.35, 1.02);
+            background: conic-gradient(
+                #ff6b6b 0deg 72deg, 
+                #ffbe0b 72deg 144deg, 
+                #3a86ff 144deg 216deg, 
+                #00f5d4 216deg 288deg, 
+                #70e000 288deg 360deg
+            );
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .pointer {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 25px solid var(--brand-dark);
+            z-index: 10;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--brand-dark);
+        }
+
+        #dashboard-section { display: none; }
+        .card.dashboard-mode { max-width: 95%; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 13px; }
+        th, td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        th { background-color: var(--brand-dark); color: white; }
+        
+        .owner-access-link {
+            background: none;
+            border: none;
+            color: #bbb;
+            font-size: 11px;
+            margin-top: 25px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="brand-section">
+            <div class="medical-box">+</div>
+            <div class="brand-name">
+                <span class="brand-main">Swetha Rajshahi</span>
+                <span class="brand-sub">Medical Store</span>
+            </div>
+        </div>
+        <div class="toggle-tabs">
+            <button class="tab-btn active" id="tab-reg">Register</button>
+            <button class="tab-btn" id="tab-spin" disabled>Spin & Win</button>
+        </div>
+    </div>
+
+    <div class="hero" id="hero-banner">
+        <div class="tagline-badge">TRUSTED CARE, EVERY DAY</div>
+        <h1>Your health, our priority.</h1>
+        <p>Register with Swetha Rajshahi Medical Store to unlock a free spin on our Wheel of Wellness and get exclusive discounts on your next purchase.</p>
+    </div>
+
+    <div class="card" id="mainCard">
+        
+        <div id="form-section">
+            <h2 class="card-title">Customer Registration</h2>
+            <p class="card-sub">Fill in your details below — it only takes a minute.</p>
+            
+            <form id="regForm" onsubmit="handleRegister(event)">
+                
+                <!-- AAPKI KEY AUTOMATIC UPDATE HO GAYI HAI -->
+                <input type="hidden" id="access_key" value="78480f78-e49e-4341-b831-3124b31b6728">
+                
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" required placeholder="e.g. Priya Sharma">
+                </div>
+                
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="phone" pattern="[0-9]{10}" required placeholder="10-digit mobile number">
+                </div>
+                
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea id="address" rows="3" placeholder="House no, street, city, pincode"></textarea>
+                </div>
+                
+                <button type="submit" class="action-btn" id="submitBtn">Register & Proceed</button>
+            </form>
+            
+            <button class="owner-access-link" onclick="openOwnerDashboard()">Shop Owner Dashboard</button>
+        </div>
+
+        <div id="wheel-section">
+            <h2 class="card-title" style="text-align: center;">Wheel of Wellness</h2>
+            <p class="card-sub" style="text-align: center;">Spin the dynamic wheel to instantly win your assured gift voucher!</p>
+            
+            <div class="wheel-container">
+                <div class="pointer"></div>
+                <div class="wheel" id="wheel"></div>
+            </div>
+            
+            <button class="action-btn" id="spinBtn" onclick="spinWheel()">SPIN NOW</button>
+            <div id="result"></div>
+        </div>
+
+        <div id="dashboard-section">
+            <h2 class="card-title">Live Registration Logs</h2>
+            <p class="card-sub">Real-time digital counter dashboard for Swetha Rajshahi Medical Store.</p>
+            <div style="overflow-x:auto;">
+                <table id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Customer Name</th>
+                            <th>Mobile No.</th>
+                            <th>Address Location</th>
+                            <th>Gift Awarded</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            <button onclick="logoutOwner()" class="action-btn" style="background-color: #d9534f; margin-top: 25px;">Back to Form</button>
+        </div>
+
+    </div>
+
+<script>
+    let customerData = {};
+
+    function handleRegister(event) {
+        event.preventDefault();
+        
+        customerData.name = document.getElementById('name').value;
+        customerData.phone = document.getElementById('phone').value;
+        customerData.address = document.getElementById('address').value || "Not Provided";
+        customerData.key = document.getElementById('access_key').value;
+
+        document.getElementById('tab-reg').classList.remove('active');
+        document.getElementById('tab-spin').classList.add('active');
+        
+        document.getElementById('form-section').style.display = 'none';
+        document.getElementById('hero-banner').style.display = 'none';
+        document.getElementById('wheel-section').style.display = 'block';
+    }
+
+    let wheelSpun = false;
+    function spinWheel() {
+        if (wheelSpun) return; 
+        wheelSpun = true;
+        
+        document.getElementById('spinBtn').disabled = true;
+        document.getElementById('spinBtn').innerText = "Spinning Luck...";
+
+        const wheel = document.getElementById('wheel');
+        const randomDeg = Math.floor(Math.random() * 360) + 2160; 
+        wheel.style.transform = `rotate(${randomDeg}deg)`;
+
+        setTimeout(() => {
+            const actualDeg = randomDeg % 360;
+            let gift = "";
+
+            if (actualDeg >= 0 && actualDeg < 72) { gift = "5% OFF on Medicines! 💊"; } 
+            else if (actualDeg >= 72 && actualDeg < 144) { gift = "Free Hand Sanitizer! 🧴"; } 
+            else if (actualDeg >= 144 && actualDeg < 216) { gift = "10% OFF on Next Bill! 🎫"; } 
+            else if (actualDeg >= 216 && actualDeg < 288) { gift = "Free Surgical Mask! 😷"; } 
+            else { gift = "15% Special Mega Discount! 🔥"; }
+
+            document.getElementById('result').innerHTML = `<h3>🎉 Congratulations!</h3><p>You won: <span style="color:var(--brand-green); font-size:20px;">${gift}</span></p><p style="font-size:12px; color:#ef4444; font-weight:normal;">Take a screenshot and show it at checkout counter.</p>`;
+            document.getElementById('spinBtn').innerText = "Voucher Dispatched";
+
+            saveToLocalDatabase(gift);
+            pushEmailLog(gift);
+        }, 4000);
+    }
+
+    function saveToLocalDatabase(reward) {
+        let store = JSON.parse(localStorage.getItem('medicalLogs')) || [];
+        store.push({
+            name: customerData.name,
+            phone: customerData.phone,
+            address: customerData.address,
+            reward: reward
+        });
+        localStorage.setItem('medicalLogs', JSON.stringify(store));
+    }
+
+    function pushEmailLog(reward) {
+        const payload = new FormData();
+        payload.append("access_key", customerData.key);
+        payload.append("Store", "Swetha Rajshahi Medical Store");
+        payload.append("Customer", customerData.name);
+        payload.append("Phone", customerData.phone);
+        payload.append("Address", customerData.address);
+        payload.append("Prize_Won", reward);
+
+        fetch("https://api.web3forms.com/submit", { method: "POST", body: payload });
+    }
+
+    function openOwnerDashboard() {
+        let securityPin = prompt("Enter Shop Admin Dashboard Pin:");
+        if (securityPin === "12345") { 
+            document.getElementById('form-section').style.display = 'none';
+            document.getElementById('hero-banner').style.display = 'none';
+            document.getElementById('dashboard-section').style.display = 'block';
+            document.getElementById('mainCard').classList.add('dashboard-mode');
+
+            const list = JSON.parse(localStorage.getItem('medicalLogs')) || [];
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = "";
+
+            if(list.length === 0) {
+                tbody.innerHTML = "<tr><td colspan='5' style='text-align:center; color:#999;'>No entries registered yet.</td></tr>";
+                return;
+            }
+
+            list.forEach((user, i) => {
+                tbody.innerHTML += `<tr>
+                    <td>${i + 1}</td>
+                    <td>${user.name}</td>
+                    <td>${user.phone}</td>
+                    <td>${user.address}</td>
+                    <td><strong>${user.reward}</strong></td>
+                </tr>`;
+            });
+        } else {
+            alert("Unauthorised Entry Denied!");
+        }
+    }
+
+    function logoutOwner() {
+        document.getElementById('dashboard-section').style.display = 'none';
+        document.getElementById('form-section').style.display = 'block';
+        document.getElementById('hero-banner').style.display = 'block';
+        document.getElementById('mainCard').classList.remove('dashboard-mode');
+        document.getElementById('tab-reg').classList.add('active');
+        document.getElementById('tab-spin').classList.remove('active');
+    }
+</script>
+</body>
+</html>
